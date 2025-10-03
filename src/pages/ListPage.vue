@@ -16,7 +16,6 @@ const filtered = computed(() => {
     return s ? list.items.filter(i => i.name.includes(s)) : list.items;
 });
 
-/* ----- Infinite scroll ----- */
 const sentinelEl = ref<HTMLElement | null>(null);
 let io: IntersectionObserver | null = null;
 
@@ -34,16 +33,13 @@ function setupObserver() {
 
 onMounted(async () => {
     ui.startLoading();
-    const start = Date.now();
     try {
         if (!list.hydrated || list.items.length === 0) {
             await list.fetchNextPage();
         }
         setupObserver();
     } finally {
-        const elapsed = Date.now() - start;
-        const delay = Math.max(800 - elapsed, 0);
-        setTimeout(() => ui.stopLoading(), delay);
+        ui.stopLoading(600);
     }
 });
 
@@ -71,9 +67,8 @@ onUnmounted(() => { if (io) io.disconnect(); });
                 <PokemonCard v-for="p in filtered" :key="p.name" :name="p.name" />
             </div>
 
-            <!-- Loader de página siguiente / sentinel -->
             <div ref="sentinelEl" class="list_pk__sentinel">
-                <PokemonLoader v-if="list.loading && list.items.length > 0" />
+                <PokemonLoader v-if="list.loading && list.items.length > 0" :size="56" />
             </div>
         </template>
 
@@ -98,38 +93,5 @@ onUnmounted(() => { if (io) io.disconnect(); });
     line-height: 150%;
     color: var(--color-text-muted, #5E5E5E);
     max-width: 48ch;
-}
-
-/* Columna de 570px centrada (Figma) */
-.list_pk {
-    max-width: 570px;
-    /* ← Figma */
-    margin: 0 auto;
-    display: grid;
-    gap: 16px;
-    padding: 24px 0 80px;
-    /* espacio para bottom bar */
-}
-
-.list_pk__loading {
-    display: grid;
-    place-items: center;
-    min-height: 30vh;
-}
-
-.list_pk__grid {
-    display: grid;
-    gap: 12px;
-}
-
-.list_pk__msg {
-    padding: 16px;
-    text-align: center;
-}
-
-.list_pk__sentinel {
-    display: grid;
-    place-items: center;
-    padding: 8px 0;
 }
 </style>

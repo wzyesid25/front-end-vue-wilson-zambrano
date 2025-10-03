@@ -1,6 +1,8 @@
 <template>
   <RouterView />
-  <GlobalLoader v-if="ui.isLoading" />
+  <Transition name="pfade" appear>
+    <GlobalLoader v-if="ui.isLoading" />
+  </Transition>
 </template>
 
 
@@ -10,20 +12,13 @@ import GlobalLoader from './ui/GlobalLoader.vue';
 const ui = useUiStore();
 </script>
 
-
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+
+.pfade-leave-active {
+  transition: opacity .28s ease;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+.pfade-leave-to {
+  opacity: 0;
 }
 </style>

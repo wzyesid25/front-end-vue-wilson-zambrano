@@ -6,7 +6,7 @@ const SCHEMA_VERSION = 1;
 export interface FavoritesState {
     favorites: string[];
     hydrated: boolean;     // evita dobles cargas
-    version: number;       // por si migras el formato mañana
+    version: number;       
 }
 
 export const useFavoriteStore = defineStore("favorites", {
@@ -37,16 +37,14 @@ export const useFavoriteStore = defineStore("favorites", {
                     parsed.favorites.every((x: unknown) => typeof x === "string");
 
                 if (isValidArrayOfStrings) {
-                    // Migración simple por versión (por si mañana cambias el shape)
                     const version = typeof parsed.version === "number" ? parsed.version : 1;
                     if (version <= SCHEMA_VERSION) {
                         this.favorites = parsed.favorites;
                     } else {
-                        // Si viene una versión futura, decide: limpiar/ignorar/parcial
+                        // Si viene una versión futura
                         this.favorites = parsed.favorites;
                     }
                 } else {
-                    // dato inválido → limpiar
                     localStorage.removeItem(STORAGE_KEY);
                 }
             } catch (e) {

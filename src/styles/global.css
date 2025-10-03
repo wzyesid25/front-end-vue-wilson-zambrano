@@ -1,7 +1,6 @@
 /* Tipografías (Lato global + Montserrat para Search) */
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700&family=Montserrat:wght@500;600&display=swap");
 
-@import "./tokens.css";
 
 * {
   box-sizing: border-box;
@@ -15,7 +14,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Tema global desde tokens (claro por defecto) */
 body {
   margin: 0;
   background: var(--color-bg);
@@ -26,7 +24,6 @@ body {
   line-height: var(--lh-body);
 }
 
-/* Utilidades base */
 .container {
   width: min(1120px, 100%);
   margin: 0 auto;
@@ -53,7 +50,6 @@ body {
   background: var(--color-primary-dark);
 }
 
-/* Inputs */
 .input {
   width: 100%;
   background: #fff;
@@ -64,4 +60,34 @@ body {
 .input--search {
   font-family: "Montserrat", "Lato", sans-serif;
   font-weight: 500;
+}
+
+.list_pk {
+    max-width: 570px;
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+    padding: 24px 0 80px;
+}
+
+.list_pk__loading {
+    display: grid;
+    place-items: center;
+    min-height: 30vh;
+}
+
+.list_pk__grid {
+    display: grid;
+    gap: 12px;
+}
+
+.list_pk__msg {
+    padding: 16px;
+    text-align: center;
+}
+
+.list_pk__sentinel {
+    display: grid;
+    place-items: center;
+    padding: 8px 0;
 }
