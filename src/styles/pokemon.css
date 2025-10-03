@@ -1,0 +1,20 @@
+:root {
+  --color-primary: #f22539;
+  --color-primary-dark: #c00e20;
+  --color-accent: #eca539;
+
+  --color-text: #353535;
+  --color-text-muted: #5e5e5e;
+  --color-border: #bfbfbf;
+
+  --color-bg: #f9f9f9;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  --fs-body: 16px;
+  --lh-body: 1.5;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+}

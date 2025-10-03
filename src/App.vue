@@ -1,9 +1,15 @@
+<template>
+  <RouterView />
+  <GlobalLoader v-if="ui.isLoading" />
+</template>
+
+
 <script setup lang="ts">
+import { useUiStore } from './store/ui';
+import GlobalLoader from './ui/GlobalLoader.vue';
+const ui = useUiStore();
 </script>
 
-<template>
-  <RouterView/>
-</template>
 
 <style scoped>
 .logo {
@@ -12,9 +18,11 @@
   will-change: filter;
   transition: filter 300ms;
 }
+
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
 }
+
 .logo.vue:hover {
   filter: drop-shadow(0 0 2em #42b883aa);
 }
