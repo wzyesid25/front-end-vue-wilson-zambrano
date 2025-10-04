@@ -5,7 +5,7 @@ const SCHEMA_VERSION = 1;
 
 export interface FavoritesState {
     favorites: string[];
-    hydrated: boolean;     // evita dobles cargas
+    hydrated: boolean;
     version: number;       
 }
 
@@ -29,7 +29,6 @@ export const useFavoriteStore = defineStore("favorites", {
                 }
                 const parsed = JSON.parse(raw);
 
-                // Validación sencilla (evita reventar si hay basura)
                 const isValidArrayOfStrings =
                     parsed &&
                     typeof parsed === "object" &&
@@ -41,7 +40,6 @@ export const useFavoriteStore = defineStore("favorites", {
                     if (version <= SCHEMA_VERSION) {
                         this.favorites = parsed.favorites;
                     } else {
-                        // Si viene una versión futura
                         this.favorites = parsed.favorites;
                     }
                 } else {

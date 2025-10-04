@@ -1,14 +1,15 @@
 <template>
-    <div class="search_pk">
-        <img src="../../public/icons/icon-search.svg" alt="" class="search_pk__icon" />
+    <div class="search_pk" :class="{ 'search_pk--sticky': sticky }"
+        :style="sticky ? { position: 'sticky', top: `${offset || 0}px`, zIndex: 50 } : {}">
+        <img src="/icons/icon-search.svg" alt="" class="search_pk__icon" />
         <input class="search_pk__input" type="search" :placeholder="placeholder || 'Search'" v-model="model" />
     </div>
 </template>
 
+
 <script setup lang="ts">
 import { computed } from "vue";
-
-const props = defineProps<{ modelValue: string; placeholder?: string }>();
+const props = defineProps<{ modelValue: string; placeholder?: string; sticky?: boolean; offset?: number }>();
 const emit = defineEmits<{ (e: "update:modelValue", v: string): void }>();
 
 const model = computed({
@@ -16,6 +17,8 @@ const model = computed({
     set: v => emit("update:modelValue", v),
 });
 </script>
+
+
 <style scoped>
 .search_pk {
     display: flex;

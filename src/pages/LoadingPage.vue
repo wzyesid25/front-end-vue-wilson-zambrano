@@ -13,7 +13,7 @@ const list = usePokemonListStore();
 
 onMounted(async () => {
     if (!list.hydrated || list.items.length === 0) {
-        await list.fetchNextPage();   // prefetch 1ª página
+        await list.fetchNextPage();
     }
     router.replace("/list");
 });

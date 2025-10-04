@@ -4,7 +4,6 @@
         '--speed': speed + 'ms',
         '--primary': primary
     }">
-        <!-- sombra "de suelo" -->
         <span class="loader_pk__shadow" aria-hidden="true" />
     </div>
 </template>
@@ -34,7 +33,6 @@ withDefaults(
     will-change: transform, filter;
 }
 
-/* Pokébola */
 .loader_pk::before {
     content: "";
     position: absolute;
@@ -42,7 +40,6 @@ withDefaults(
     background: url("/icons/loader-pokeball.svg") center/contain no-repeat;
 }
 
-/* Botón central */
 .loader_pk::after {
     content: "";
     position: absolute;

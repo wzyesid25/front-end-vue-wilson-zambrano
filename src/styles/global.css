@@ -1,7 +1,6 @@
 /* Tipografías (Lato global + Montserrat para Search) */
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700&family=Montserrat:wght@500;600&display=swap");
 
-
 * {
   box-sizing: border-box;
 }
@@ -63,31 +62,104 @@ body {
 }
 
 .list_pk {
-    max-width: 570px;
-    margin: 0 auto;
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  padding: 24px 0 96px; 
+}
+
+@media (max-width: 768px) {
+  .list_pk {
+    max-width: 375px;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+  .list_pk__grid {
     display: grid;
-    gap: 16px;
-    padding: 24px 0 80px;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 769px) {
+  .list_pk {
+    max-width: 570px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .list_pk__grid {
+    display: grid;
+    gap: 12px;
+  }
 }
 
 .list_pk__loading {
-    display: grid;
-    place-items: center;
-    min-height: 30vh;
+  display: grid;
+  place-items: center;
+  min-height: 30vh;
 }
-
-.list_pk__grid {
-    display: grid;
-    gap: 12px;
-}
-
 .list_pk__msg {
-    padding: 16px;
-    text-align: center;
+  padding: 16px;
+  text-align: center;
+}
+.list_pk__sentinel {
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
 }
 
 .list_pk__sentinel {
-    display: grid;
-    place-items: center;
-    padding: 8px 0;
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
+}
+
+.bbar_pk {
+  position: fixed; 
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px; 
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+  z-index: 1000;
+
+  /* soporte notch iOS */
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+.bbar_pk__inner {
+  max-width: 1152px;
+  height: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.bbar_pk__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px; 
+  padding: 0 16px;
+  border-radius: 22px;
+  border: 0;
+  cursor: pointer;
+  background: #bfbfbf;
+  color: #fff;
+  font-weight: 700;
+}
+
+.bbar_pk__btn img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+
+.bbar_pk__btn.is-active {
+  background: #f22539;
 }

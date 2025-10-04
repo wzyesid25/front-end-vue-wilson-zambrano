@@ -1,6 +1,6 @@
 <template>
     <section class="list_pk">
-        <SearchBar v-model="q" placeholder="Search" />
+        <SearchBar v-model="q" placeholder="Search" sticky :offset="16" />
 
         <div v-if="filtered.length === 0" class="card list_pk__msg">
             <h1 class="welcome_pk__title">Uh-oh!</h1>
@@ -8,8 +8,12 @@
         </div>
 
         <div v-else class="list_pk__grid">
-            <PokemonCard v-for="name in filtered" :key="name" :name="name" />
+            <div v-for="name in filtered" :key="name" @click="open(name)">
+                <PokemonCard :name="name" />
+            </div>
         </div>
+
+        <ModalPokemon v-if="selected" :name="selected" @close="close" />
 
         <div class="list_pk__sentinel" />
         <BottomBar active="favorites" />
@@ -17,26 +21,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from "vue";
+import { ref, computed } from "vue";
 import SearchBar from "@/components/SearchBar.vue";
 import PokemonCard from "@/components/PokemonCard.vue";
 import BottomBar from "@/components/BottomBar.vue";
+import ModalPokemon from "@/components/ModalPokemon.vue";
 import { useFavoriteStore } from "@/store/favorites";
-import { useUiStore } from "@/store/ui";
 
 const fav = useFavoriteStore();
-const ui = useUiStore();
-const q = ref("");
 
+const q = ref("");
 const filtered = computed(() => {
     const s = q.value.trim().toLowerCase();
-    return s ? fav.favorites.filter(n => n.includes(s)) : fav.favorites;
+    return s ? fav.favorites.filter(n => n.toLowerCase().includes(s)) : fav.favorites;
 });
 
-onMounted(() => {
-  ui.startLoading();
-  ui.stopLoading(300);
-});
+const selected = ref<string | null>(null);
+function open(name: string) { selected.value = name; }
+function close() { selected.value = null; }
 </script>
 
 <style scoped>
@@ -59,10 +61,47 @@ onMounted(() => {
 }
 
 .list_pk {
-    max-width: 570px;
-    margin: 0 auto;
+    width: 100%;
+    margin-inline: auto;
     display: grid;
     gap: 16px;
-    padding: 24px 0 80px;
+    padding: 24px 0 96px;
+}
+
+@media (max-width:768px) {
+    .list_pk {
+        max-width: 375px;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .list_pk__grid {
+        display: grid;
+        gap: 12px;
+    }
+}
+
+@media (min-width:769px) {
+    .list_pk {
+        max-width: 570px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .list_pk__grid {
+        display: grid;
+        gap: 12px;
+    }
+}
+
+.list_pk__msg {
+    padding: 16px;
+    text-align: center;
+}
+
+.list_pk__sentinel {
+    display: grid;
+    place-items: center;
+    padding: 8px 0;
 }
 </style>

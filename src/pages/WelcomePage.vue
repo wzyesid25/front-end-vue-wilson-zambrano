@@ -13,6 +13,7 @@
     </section>
 </template>
 
+
 <script setup lang="ts">
 import heroPikachu from "@/assets/images/pikachu.png";
 import { useUiStore } from "@/store/ui";
@@ -27,8 +28,8 @@ async function goList() {
 }
 </script>
 
+
 <style scoped>
-/* ===== Layout general  ===== */
 .welcome_pk {
     min-height: 100dvh;
     display: grid;
