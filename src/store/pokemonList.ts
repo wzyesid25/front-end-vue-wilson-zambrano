@@ -28,7 +28,7 @@ export const usePokemonListStore = defineStore("pokemonList", {
             this.error = null;
             try {
                 const data = await getPokemonList(this.offset, this.limit);
-                console.log("[pokemonList] fetched:", data.results?.length, "next:", data.next);
+                // console.log("[pokemonList] fetched:", data.results?.length, "next:", data.next);
                 this.items.push(...(data.results ?? []));
                 this.next = data.next;
                 this.offset += this.limit;
